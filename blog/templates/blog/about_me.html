@@ -1,0 +1,30 @@
+{% extends 'blog/contenido.html' %}
+{% block title %}Sobre Mí - TechBlog{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-6">
+  <h1 class="text-4xl font-bold text-center text-gray-900 dark:text-white mb-8">Sobre Mí</h1>
+  
+  <div class="text-gray-700 dark:text-gray-300 text-lg leading-relaxed space-y-6">
+    <p>
+      ¡Hola! Soy <strong>Roman Castro</strong>, tengo <strong>19 años</strong> y me egresé el año pasado. 
+                    Desde siempre me llamó mucho la atención el mundo de la programación, por eso decidí empezar este curso 
+                    para aprender más y desarrollar mis propias ideas.
+    </p>
+
+    <p>
+       Me apasiona la tecnologíay el aprendizaje constante. Disfruto especialmente trabajar 
+                    con <strong>Python</strong>, creando proyectos que no solo funcionen bien, sino que también 
+                    sean útiles y agradables de usar.
+    </p>
+
+  </div>
+
+  <div class="text-center mt-10">
+    <a href="{% url 'index' %}" 
+       class="bg-primary text-white px-5 py-3 rounded-lg font-semibold hover:bg-primary/90 transition">
+      ← Volver al inicio
+    </a>
+  </div>
+</div>
+{% endblock %}

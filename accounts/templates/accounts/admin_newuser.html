@@ -1,0 +1,45 @@
+{% extends 'blog/contenido.html' %}
+{% block title %}Nuevo Usuario - Panel Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-8">Crear nuevo usuario</h1>
+
+  <form method="POST" class="space-y-6 bg-white dark:bg-[#101922] p-6 rounded-xl shadow-lg border border-gray-200 dark:border-[#283039]">
+    {% csrf_token %}
+    
+    <div>
+      <label class="block text-gray-700 dark:text-gray-300 mb-2" for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" class="w-full p-3 rounded-lg border dark:bg-[#0f1722] dark:text-white" required>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 dark:text-gray-300 mb-2" for="apellido">Apellido</label>
+      <input type="text" id="apellido" name="apellido" class="w-full p-3 rounded-lg border dark:bg-[#0f1722] dark:text-white" required>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 dark:text-gray-300 mb-2" for="email">Email</label>
+      <input type="email" id="email" name="email" class="w-full p-3 rounded-lg border dark:bg-[#0f1722] dark:text-white" required>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 dark:text-gray-300 mb-2" for="contraseña">Contraseña</label>
+      <input type="password" id="contraseña" name="contraseña" class="w-full p-3 rounded-lg border dark:bg-[#0f1722] dark:text-white" required>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <input type="checkbox" id="es_admin" name="es_admin" class="h-4 w-4 text-primary rounded">
+      <label for="es_admin" class="text-gray-700 dark:text-gray-300">Usuario administrador</label>
+    </div>
+
+    <button type="submit" class="w-full bg-primary text-white font-semibold py-3 rounded-lg hover:bg-primary/90">
+      Crear Usuario
+    </button>
+  </form>
+
+  <div class="text-center mt-6">
+    <a href="{% url 'lista_usuarios' %}" class="text-primary hover:underline">← Volver al listado</a>
+  </div>
+</div>
+{% endblock %}

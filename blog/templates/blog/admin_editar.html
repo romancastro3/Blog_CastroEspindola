@@ -1,0 +1,33 @@
+{% extends 'blog/contenido.html' %}
+{% block title %}Editar post{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-10">
+  <h1 class="text-3xl font-bold mb-6 text-gray-900 dark:text-white">Editar post</h1>
+
+  <form method="POST" class="space-y-6">
+    {% csrf_token %}
+
+    <div>
+      <label for="titulo" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Título</label>
+      <input type="text" id="titulo" name="titulo" value="{{ post.titulo }}" class="w-full p-2 border rounded-md dark:bg-gray-800 dark:text-white">
+    </div>
+
+    <div>
+      <label for="contenido" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Contenido</label>
+      <textarea id="contenido" name="contenido" rows="5" class="w-full p-2 border rounded-md dark:bg-gray-800 dark:text-white">{{ post.contenido }}</textarea>
+    </div>
+
+    <div>
+      <label for="categoria" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Categoría</label>
+      <input type="text" id="categoria" name="categoria" value="{{ post.categoria }}" class="w-full p-2 border rounded-md dark:bg-gray-800 dark:text-white">
+    </div>
+
+    <div class="flex justify-end space-x-4">
+      <a href="{% url 'admin_index' %}" class="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600">Cancelar</a>
+      <button type="submit" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90">Guardar cambios</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

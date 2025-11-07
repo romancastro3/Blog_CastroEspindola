@@ -1,0 +1,78 @@
+{% extends 'blog/contenido.html' %}
+{% block title %}Panel Admin - TechBlog{% endblock %}
+{% block content %}
+
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-b-[#283039] px-4 sm:px-10 py-3">
+    <div class="flex items-center gap-4 text-black dark:text-white">
+        <div class="size-6 text-primary">
+            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">TechBlog</h2>
+    </div>
+    <div class="hidden md:flex flex-1 justify-end gap-8">
+        <div class="flex items-center gap-9">
+            <a class="text-gray-800 dark:text-white text-sm font-medium leading-normal" href="{% url 'index' %}">Inicio</a>
+            <a class="text-gray-800 dark:text-white text-sm font-medium leading-normal hover:text-primary transition"
+               href="{% url 'about_me' %}">About Me</a>
+            <a class="text-gray-800 dark:text-white text-sm font-medium leading-normal" href="{% url 'lista_usuarios' %}">Usuarios</a>
+        </div>
+        <div class="flex gap-2">
+            <a href="{% url 'logout_usuario' %}" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-200 dark:bg-[#283039] text-gray-800 dark:text-white text-sm font-bold">Cerrar Sesión</a>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1">
+    <!-- Título y barra de búsqueda -->
+    <div class="flex flex-wrap justify-between items-center gap-3 p-4 py-8">
+        <p class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">Panel de Administración</p>
+        <form method="get" class="relative min-w-72 flex-grow">
+            <input type="text" name="consulta" class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#283039] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Buscar publicaciones..." value="{{ consulta|default:'' }}">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400">search</span>
+            </div>
+        </form>
+        
+
+    </div>
+
+    <!-- Botón Crear nuevo post -->
+        <div class="flex justify-end px-4 mb-4">
+            <a href="{% url 'crear_post' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">+ Crear nuevo post</a>
+        </div>
+
+    <!-- Lista de publicaciones -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+        {% for post in posts %}
+        <div class="flex flex-col gap-3 pb-3 rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 bg-white dark:bg-background-dark border border-gray-200 dark:border-[#283039]">
+            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover" style="background-image: url('https://picsum.photos/seed/{{ post.id }}/400/200');"></div>
+            <div class="p-4 flex flex-col flex-1">
+                <p class="text-gray-900 dark:text-white text-lg font-bold leading-normal">{{ post.titulo }}</p>
+                <p class="text-gray-600 dark:text-[#9dabb9] text-sm mt-2 flex-grow">{{ post.contenido|truncatewords:20 }}</p>
+                <p class="text-gray-500 dark:text-[#9dabb9] text-xs mt-2">Publicado el {{ post.fecha_creacion|date:"d \\d\\e F, Y" }}</p>
+                <p class="text-primary text-sm font-bold mt-2">{{ post.categoria }}</p>
+
+                <!-- Botones de acción -->
+               
+                <a href="{% url 'editar_post' post.id %}" class="bg-yellow-500 hover:bg-yellow-600 text-white py-1 px-3 rounded-lg text-sm font-semibold">Editar</a>
+                <a href="{% url 'eliminar_post' post.id %}" class="bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded-lg text-sm font-semibold">Borrar</a>
+                
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-gray-600 dark:text-[#9dabb9] col-span-3">No hay publicaciones disponibles.</p>
+        {% endfor %}
+    </div>
+</main>
+
+<footer class="flex flex-col gap-6 px-5 py-10 text-center border-t border-gray-200 dark:border-b-[#283039]">
+    <div class="flex flex-wrap items-center justify-center gap-6 md:justify-around">
+        <a class="text-gray-600 dark:text-[#9dabb9]" href="#">Política de Privacidad</a>
+        <a class="text-gray-600 dark:text-[#9dabb9]" href="#">Términos y Condiciones</a>
+    </div>
+    <p class="text-gray-600 dark:text-[#9dabb9]">© 2025 TechBlog. Todos los derechos reservados.</p>
+</footer>
+
+{% endblock %}
